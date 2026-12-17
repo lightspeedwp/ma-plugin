@@ -42,6 +42,8 @@ stylelint.config.cjs
 .stylelint.config.cjs
 eslint.config.cjs
 .eslint.config.cjs
+.eslintrc.js
+.eslintrc.cjs
 jest.config.cjs
 .jest.config.cjs
 prettier.config.cjs

@@ -1,4 +1,5 @@
 module.exports = {
+	root: true,
 	extends: [ 'plugin:@wordpress/eslint-plugin/recommended' ],
 	env: {
 		browser: true,
@@ -17,9 +18,6 @@ module.exports = {
 		ajaxurl: 'readonly',
 		maWebinarJam: 'readonly',
 		__: 'readonly',
-		_n: 'readonly',
-		_x: 'readonly',
-		_nx: 'readonly',
 	},
 	rules: {
 		'no-console': 'warn',

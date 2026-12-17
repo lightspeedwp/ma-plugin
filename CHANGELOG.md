@@ -140,8 +140,8 @@ All components use mustache placeholders and follow WordPress accessibility and 
 
 ### Fixed
 
-- ESLint configuration is now discovered by `@wordpress/scripts`: `.eslintrc.cjs` renamed to `.eslintrc.js` (the only names `wp-scripts lint-js` looks for).
-- Fixed all JS lint errors: formatting, JSDoc types, unused imports and variables, a no-op click handler on a non-interactive element, and a redundant `img` role.
+- ESLint configuration is now discovered by `@wordpress/scripts`: `.eslintrc.cjs` renamed to `.eslintrc.js`, a filename `wp-scripts lint-js` recognizes.
+- Fixed all remaining lint errors in the JS source files: formatting, JSDoc types, unused imports and variables, a no-op click handler on a non-interactive element, and a redundant `img` role.
 - Declared the WordPress i18n and `maWebinarJam` globals in the ESLint config.
 
 ## [1.1.1] - 2026-12-17
