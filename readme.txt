@@ -4,7 +4,7 @@ Donate link:
 Tags: {{tag1}}, {{tag2}}, {{tag3}}, {{tag4}}, {{tag5}}
 Requires at least: 6.5
 Tested up to: 
-Stable tag: 1.0.0
+Stable tag: 1.1.1
 Requires PHP: 8.0
 License: GPL-2.0-or-later
 License URI: 
