@@ -1,7 +1,7 @@
 /**
  *  Collection Block
- * 
- * @package ma-plugin
+ *
+ * @package
  */
 
 import { registerBlockType } from '@wordpress/blocks';
@@ -14,7 +14,7 @@ import './style.scss';
 import './view.js';
 
 // Register the block
-registerBlockType(metadata.name, {
+registerBlockType( metadata.name, {
 	...metadata,
 	edit: Edit,
-});
+} );

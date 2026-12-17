@@ -37,26 +37,26 @@ import { useSelect } from '@wordpress/data';
  * if (!post) return <p>Post not found</p>;
  * return <h1>{post.title.rendered}</h1>;
  */
-export default function usePostType(postId, postType = 'item') {
+export default function usePostType( postId, postType = 'item' ) {
 	return useSelect(
-		(select) => {
-			if (!postId) {
+		( select ) => {
+			if ( ! postId ) {
 				return { post: null, isLoading: false };
 			}
 
-			const post = select('core').getEntityRecord(
+			const post = select( 'core' ).getEntityRecord(
 				'postType',
 				postType,
 				postId
 			);
-			const isLoading = select('core/data').isResolving(
+			const isLoading = select( 'core/data' ).isResolving(
 				'core',
 				'getEntityRecord',
-				['postType', postType, postId]
+				[ 'postType', postType, postId ]
 			);
 
 			return { post, isLoading };
 		},
-		[postId, postType]
+		[ postId, postType ]
 	);
 }

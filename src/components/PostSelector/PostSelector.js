@@ -28,17 +28,17 @@ import { ComboboxControl, Spinner } from '@wordpress/components';
  *
  * @return {Element} PostSelector component.
  */
-export default function PostSelector({
+export default function PostSelector( {
 	postType = '',
 	value,
 	onChange,
-	label = __('Select Post', 'ma-plugin'),
-	placeholder = __('Search posts…', 'ma-plugin'),
-}) {
-	const [search, setSearch] = useState('');
+	label = __( 'Select Post', 'ma-plugin' ),
+	placeholder = __( 'Search posts…', 'ma-plugin' ),
+} ) {
+	const [ search, setSearch ] = useState( '' );
 
 	const { posts, isLoading } = useSelect(
-		(select) => {
+		( select ) => {
 			const queryArgs = {
 				per_page: 20,
 				search: search || undefined,
@@ -46,37 +46,39 @@ export default function PostSelector({
 			};
 
 			return {
-				posts: select('core').getEntityRecords(
+				posts: select( 'core' ).getEntityRecords(
 					'postType',
 					postType,
 					queryArgs
 				),
-				isLoading: select('core/data').isResolving(
+				isLoading: select( 'core/data' ).isResolving(
 					'core',
 					'getEntityRecords',
-					['postType', postType, queryArgs]
+					[ 'postType', postType, queryArgs ]
 				),
 			};
 		},
-		[postType, search]
+		[ postType, search ]
 	);
 
 	const options =
-		posts?.map((post) => ({
+		posts?.map( ( post ) => ( {
 			value: post.id,
-			label: post.title.rendered || __('(No title)', 'ma-plugin'),
-		})) || [];
+			label: post.title.rendered || __( '(No title)', 'ma-plugin' ),
+		} ) ) || [];
 
 	return (
 		<div className="ma_plugin-post-selector">
-			{isLoading && <Spinner />}
+			{ isLoading && <Spinner /> }
 			<ComboboxControl
-				label={label}
-				value={value}
-				onChange={onChange}
-				options={options}
-				onFilterValueChange={(inputValue) => setSearch(inputValue)}
-				placeholder={placeholder}
+				label={ label }
+				value={ value }
+				onChange={ onChange }
+				options={ options }
+				onFilterValueChange={ ( inputValue ) =>
+					setSearch( inputValue )
+				}
+				placeholder={ placeholder }
 			/>
 		</div>
 	);

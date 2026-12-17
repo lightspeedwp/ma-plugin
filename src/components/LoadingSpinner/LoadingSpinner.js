@@ -1,12 +1,12 @@
 /**
  * Medical Academic Enhancements LoadingSpinner
  * Accessible loading spinner for WordPress blocks and frontend.
- * @param root0
- * @param root0.label
+ * @param {Object} root0       - Props.
+ * @param {string} root0.label - Loading label.
  */
-export default function LoadingSpinner({
-	label = __('Loading…', 'ma-plugin'),
-}) {
+export default function LoadingSpinner( {
+	label = __( 'Loading…', 'ma-plugin' ),
+} ) {
 	return (
 		<div
 			className="ma_plugin-loading-spinner"
@@ -16,7 +16,7 @@ export default function LoadingSpinner({
 			<span className="ma_plugin-spinner" aria-hidden="true">
 				⏳
 			</span>
-			<span className="ma_plugin-loading-label">{label}</span>
+			<span className="ma_plugin-loading-label">{ label }</span>
 		</div>
 	);
 }

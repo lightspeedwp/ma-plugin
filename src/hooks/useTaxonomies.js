@@ -53,27 +53,27 @@ export default function useTaxonomies(
 	args = {}
 ) {
 	return useSelect(
-		(select) => {
+		( select ) => {
 			const queryArgs = {
 				per_page: 100,
 				hide_empty: false,
 				...args,
 			};
 
-			const terms = select('core').getEntityRecords(
+			const terms = select( 'core' ).getEntityRecords(
 				'taxonomy',
 				taxonomy,
 				queryArgs
 			);
-			const isLoading = select('core/data').isResolving(
+			const isLoading = select( 'core/data' ).isResolving(
 				'core',
 				'getEntityRecords',
-				['taxonomy', taxonomy, queryArgs]
+				[ 'taxonomy', taxonomy, queryArgs ]
 			);
 
 			return { terms, isLoading };
 		},
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-		[taxonomy, JSON.stringify(args)]
+		[ taxonomy, JSON.stringify( args ) ]
 	);
 }

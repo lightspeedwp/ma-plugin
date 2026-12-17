@@ -8,7 +8,7 @@
  *
  * A reusable component for filtering by taxonomy terms in the block editor.
  *
- * @package ma_plugin
+ * @package
  */
 
 import { __ } from '@wordpress/i18n';
@@ -27,81 +27,85 @@ import { SelectControl, Spinner, FormTokenField } from '@wordpress/components';
  *
  * @return {Element} TaxonomyFilter component.
  */
-export default function TaxonomyFilter({
+export default function TaxonomyFilter( {
 	taxonomy = '_category',
 	value = [],
 	onChange,
-	label = __('Filter by Category', 'ma-plugin'),
+	label = __( 'Filter by Category', 'ma-plugin' ),
 	multiple = true,
-}) {
+} ) {
 	const { terms, isLoading } = useSelect(
-		(select) => {
+		( select ) => {
 			const queryArgs = {
 				per_page: 100,
 				hide_empty: false,
 			};
 
 			return {
-				terms: select('core').getEntityRecords(
+				terms: select( 'core' ).getEntityRecords(
 					'taxonomy',
 					taxonomy,
 					queryArgs
 				),
-				isLoading: select('core/data').isResolving(
+				isLoading: select( 'core/data' ).isResolving(
 					'core',
 					'getEntityRecords',
-					['taxonomy', taxonomy, queryArgs]
+					[ 'taxonomy', taxonomy, queryArgs ]
 				),
 			};
 		},
-		[taxonomy]
+		[ taxonomy ]
 	);
 
-	   if (isLoading) {
-		   return <Spinner />;
-	   }
+	if ( isLoading ) {
+		return <Spinner />;
+	}
 
-	   if (!terms || terms.length === 0) {
-		   return <p>{__('No terms found.', 'ma-plugin')}</p>;
-	   }
+	if ( ! terms || terms.length === 0 ) {
+		return <p>{ __( 'No terms found.', 'ma-plugin' ) }</p>;
+	}
 
-	if (multiple) {
-		const termNames = terms.map((term) => term.name);
+	if ( multiple ) {
+		const termNames = terms.map( ( term ) => term.name );
 		const selectedNames = value
-			.map((id) => terms.find((term) => term.id === id)?.name)
-			.filter(Boolean);
+			.map( ( id ) => terms.find( ( term ) => term.id === id )?.name )
+			.filter( Boolean );
 
-		const handleChange = (names) => {
+		const handleChange = ( names ) => {
 			const ids = names
-				.map((name) => terms.find((term) => term.name === name)?.id)
-				.filter(Boolean);
-			onChange(ids);
+				.map(
+					( name ) => terms.find( ( term ) => term.name === name )?.id
+				)
+				.filter( Boolean );
+			onChange( ids );
 		};
 
 		return (
 			<FormTokenField
-				label={label}
-				value={selectedNames}
-				suggestions={termNames}
-				onChange={handleChange}
+				label={ label }
+				value={ selectedNames }
+				suggestions={ termNames }
+				onChange={ handleChange }
 			/>
 		);
 	}
 
-	   const options = [
-		   { value: '', label: __('All', 'ma-plugin') },
-		   ...terms.map((term) => ({
-			   value: term.id.toString(),
-			   label: term.name,
-		   })),
-	   ];
+	const options = [
+		{ value: '', label: __( 'All', 'ma-plugin' ) },
+		...terms.map( ( term ) => ( {
+			value: term.id.toString(),
+			label: term.name,
+		} ) ),
+	];
 
 	return (
 		<SelectControl
-			label={label}
-			value={value[0]?.toString() || ''}
-			options={options}
-			onChange={(val) => onChange(val ? [parseInt(val, 10)] : [])}
+			label={ label }
+			value={ value[ 0 ]?.toString() || '' }
+			options={ options }
+			onChange={ ( val ) =>
+				onChange( val ? [ parseInt( val, 10 ) ] : [] )
+			}
 		/>
 	);
 }

@@ -24,7 +24,7 @@ import { useSelect } from '@wordpress/data';
  *
  * @return {Element} Block editor component.
  */
-export default function Edit({ attributes, setAttributes, context }) {
+export default function Edit( { attributes, setAttributes, context } ) {
 	const {
 		postsToShow = 6,
 		displayFeaturedImage = true,
@@ -37,133 +37,131 @@ export default function Edit({ attributes, setAttributes, context }) {
 	const postType = context.postType || 'webinar';
 
 	const posts = useSelect(
-		(select) => {
-			return select('core').getEntityRecords('postType', postType, {
+		( select ) => {
+			return select( 'core' ).getEntityRecords( 'postType', postType, {
 				per_page: postsToShow,
-			});
+			} );
 		},
-		[postType, postsToShow]
+		[ postType, postsToShow ]
 	);
 
-	const blockProps = useBlockProps({
+	const blockProps = useBlockProps( {
 		className: 'wp-block-ma-plugin-webinar-collection',
-	});
+	} );
 
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody
-					title={__('Collection Settings', 'ma-plugin')}
-				>
+				<PanelBody title={ __( 'Collection Settings', 'ma-plugin' ) }>
 					<RangeControl
-						label={__('Number of Posts', 'ma-plugin')}
-						value={postsToShow}
-						onChange={(value) =>
-							setAttributes({ postsToShow: value })
+						label={ __( 'Number of Posts', 'ma-plugin' ) }
+						value={ postsToShow }
+						onChange={ ( value ) =>
+							setAttributes( { postsToShow: value } )
 						}
-						min={1}
-						max={20}
+						min={ 1 }
+						max={ 20 }
 					/>
 					<RangeControl
-						label={__('Columns', 'ma-plugin')}
-						value={columns}
-						onChange={(value) =>
-							setAttributes({ columns: value })
+						label={ __( 'Columns', 'ma-plugin' ) }
+						value={ columns }
+						onChange={ ( value ) =>
+							setAttributes( { columns: value } )
 						}
-						min={1}
-						max={6}
+						min={ 1 }
+						max={ 6 }
 					/>
 					<ToggleControl
-						label={__('Display Featured Image', 'ma-plugin')}
-						checked={displayFeaturedImage}
-						onChange={(value) =>
-							setAttributes({ displayFeaturedImage: value })
-						}
-					/>
-					<ToggleControl
-						label={__('Display Title', 'ma-plugin')}
-						checked={displayTitle}
-						onChange={(value) =>
-							setAttributes({ displayTitle: value })
+						label={ __( 'Display Featured Image', 'ma-plugin' ) }
+						checked={ displayFeaturedImage }
+						onChange={ ( value ) =>
+							setAttributes( { displayFeaturedImage: value } )
 						}
 					/>
 					<ToggleControl
-						label={__('Display Excerpt', 'ma-plugin')}
-						checked={displayExcerpt}
-						onChange={(value) =>
-							setAttributes({ displayExcerpt: value })
+						label={ __( 'Display Title', 'ma-plugin' ) }
+						checked={ displayTitle }
+						onChange={ ( value ) =>
+							setAttributes( { displayTitle: value } )
 						}
 					/>
 					<ToggleControl
-						label={__('Display Meta', 'ma-plugin')}
-						checked={displayMeta}
-						onChange={(value) =>
-							setAttributes({ displayMeta: value })
+						label={ __( 'Display Excerpt', 'ma-plugin' ) }
+						checked={ displayExcerpt }
+						onChange={ ( value ) =>
+							setAttributes( { displayExcerpt: value } )
+						}
+					/>
+					<ToggleControl
+						label={ __( 'Display Meta', 'ma-plugin' ) }
+						checked={ displayMeta }
+						onChange={ ( value ) =>
+							setAttributes( { displayMeta: value } )
 						}
 					/>
 				</PanelBody>
 			</InspectorControls>
 
 			<div
-				{...blockProps}
-				style={{
+				{ ...blockProps }
+				style={ {
 					display: 'grid',
-					gridTemplateColumns: `repeat(${columns}, 1fr)`,
+					gridTemplateColumns: `repeat(${ columns }, 1fr)`,
 					gap: '1.5rem',
-				}}
+				} }
 			>
-				{Array.isArray(posts) && posts.length > 0 ? (
-					posts.map((post) => (
+				{ Array.isArray( posts ) && posts.length > 0 ? (
+					posts.map( ( post ) => (
 						<article
-							key={post.id}
+							key={ post.id }
 							className="wp-block-ma-plugin-webinar-collection__item"
 						>
-							{displayFeaturedImage && post.featured_media && (
+							{ displayFeaturedImage && post.featured_media && (
 								<div className="wp-block-ma-plugin-webinar-collection__image">
 									<img
 										src={
 											post._embedded?.[
 												'wp:featuredmedia'
-											]?.[0]?.source_url || ''
+											]?.[ 0 ]?.source_url || ''
 										}
 										alt={
 											post._embedded?.[
 												'wp:featuredmedia'
-											]?.[0]?.alt_text || ''
+											]?.[ 0 ]?.alt_text || ''
 										}
 									/>
 								</div>
-							)}
-							{displayTitle && (
+							) }
+							{ displayTitle && (
 								<h3 className="wp-block-ma-plugin-webinar-collection__title">
-									{post.title?.rendered ||
-										__('Untitled', 'ma-plugin')}
+									{ post.title?.rendered ||
+										__( 'Untitled', 'ma-plugin' ) }
 								</h3>
-							)}
-							{displayExcerpt && (
+							) }
+							{ displayExcerpt && (
 								<div
 									className="wp-block-ma-plugin-webinar-collection__excerpt"
-									dangerouslySetInnerHTML={{
+									dangerouslySetInnerHTML={ {
 										__html: post.excerpt?.rendered || '',
-									}}
+									} }
 								/>
-							)}
-							{displayMeta && (
+							) }
+							{ displayMeta && (
 								<div className="wp-block-ma-plugin-webinar-collection__meta">
 									<span className="wp-block-ma-plugin-webinar-collection__date">
-										{new Date(
+										{ new Date(
 											post.date
-										).toLocaleDateString()}
+										).toLocaleDateString() }
 									</span>
 								</div>
-							)}
+							) }
 						</article>
-					))
+					) )
 				) : (
 					<p className="wp-block-ma-plugin-webinar-collection__placeholder">
-						{__('No posts found.', 'ma-plugin')}
+						{ __( 'No posts found.', 'ma-plugin' ) }
 					</p>
-				)}
+				) }
 			</div>
 		</>
 	);

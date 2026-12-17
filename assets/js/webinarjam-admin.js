@@ -3,74 +3,84 @@
  *
  * Handles quick sync and admin interactions.
  *
- * @package ma_plugin
+ * @param {jQuery} $ - jQuery object.
+ * @package
  * @since 1.0.0
  */
 
-(function($) {
+( function ( $ ) {
 	'use strict';
 
 	/**
 	 * Initialize quick sync handlers.
 	 */
 	function initQuickSync() {
-		$(document).on('click', '.ma-quick-sync', function(e) {
+		$( document ).on( 'click', '.ma-quick-sync', function ( e ) {
 			e.preventDefault();
 
-			var $link = $(this);
-			var courseId = $link.data('course-id');
-			var nonce = $link.data('nonce');
-			var originalText = $link.text();
+			const $link = $( this );
+			const courseId = $link.data( 'course-id' );
+			const nonce = $link.data( 'nonce' );
+			const originalText = $link.text();
 
 			// Disable and show loading.
-			$link.text(maWebinarJam.strings.syncing).css('opacity', '0.5');
+			$link.text( maWebinarJam.strings.syncing ).css( 'opacity', '0.5' );
 
 			// Send AJAX request.
-			$.ajax({
+			$.ajax( {
 				url: maWebinarJam.ajaxUrl,
 				type: 'POST',
 				data: {
 					action: 'ma_force_sync_webinar',
 					course_id: courseId,
-					nonce: nonce
+					nonce,
 				},
-				success: function(response) {
-					if (response.success) {
+				success( response ) {
+					if ( response.success ) {
 						// Show success feedback.
-						$link.text('✓ Synced').css('color', '#46b450');
+						$link.text( '✓ Synced' ).css( 'color', '#46b450' );
 
 						// Reload page after delay.
-						setTimeout(function() {
+						setTimeout( function () {
 							location.reload();
-						}, 1000);
+						}, 1000 );
 					} else {
 						// Show error.
-						$link.text(maWebinarJam.strings.syncFailed).css('color', '#dc3232');
+						$link
+							.text( maWebinarJam.strings.syncFailed )
+							.css( 'color', '#dc3232' );
 
 						// Reset after delay.
-						setTimeout(function() {
-							$link.text(originalText).css('opacity', '1').css('color', '');
-						}, 3000);
+						setTimeout( function () {
+							$link
+								.text( originalText )
+								.css( 'opacity', '1' )
+								.css( 'color', '' );
+						}, 3000 );
 					}
 				},
-				error: function() {
+				error() {
 					// Show error.
-					$link.text(maWebinarJam.strings.syncFailed).css('color', '#dc3232');
+					$link
+						.text( maWebinarJam.strings.syncFailed )
+						.css( 'color', '#dc3232' );
 
 					// Reset after delay.
-					setTimeout(function() {
-						$link.text(originalText).css('opacity', '1').css('color', '');
-					}, 3000);
-				}
-			});
-		});
+					setTimeout( function () {
+						$link
+							.text( originalText )
+							.css( 'opacity', '1' )
+							.css( 'color', '' );
+					}, 3000 );
+				},
+			} );
+		} );
 	}
 
 	/**
 	 * Initialize on document ready.
 	 */
-	$(document).ready(function() {
+	$( document ).ready( function () {
 		initQuickSync();
-	});
-
-})(jQuery);
+	} );
+} )( jQuery );
