@@ -1,21 +1,21 @@
 /**
  * Medical Academic Enhancements SkipLink
  * Accessible skip to main content link for WordPress blocks and frontend.
- * @param root0
- * @param root0.target
- * @param root0.label
+ * @param {Object} root0        - Props.
+ * @param {string} root0.target - Anchor target.
+ * @param {string} root0.label  - Link label.
  */
-export default function SkipLink({
+export default function SkipLink( {
 	target = '#maincontent',
-	label = __('Skip to main content', 'ma-plugin'),
-}) {
+	label = __( 'Skip to main content', 'ma-plugin' ),
+} ) {
 	return (
 		<a
-			href={target}
+			href={ target }
 			className="ma_plugin-skip-link sr-only"
-			tabIndex={0}
+			tabIndex={ 0 }
 		>
-			{label}
+			{ label }
 		</a>
 	);
 }

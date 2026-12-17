@@ -1,7 +1,7 @@
 /**
  * Shared Components
  *
- * @package ma_plugin
+ * @package
  */
 
 export { default as Slider } from './Slider';

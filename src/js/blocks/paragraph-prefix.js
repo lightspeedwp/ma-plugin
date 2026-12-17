@@ -4,10 +4,14 @@
  * Adds prefix text controls and display to paragraph blocks
  * that use block bindings or specific CSS classes.
  *
- * @package ma_plugin
+ * @param {Object} blocks     - Block registration API.
+ * @param {Object} element    - Element creation API.
+ * @param {Object} editor     - Editor components.
+ * @param {Object} components - Components API.
+ * @package
  */
 
-(function (blocks, element, editor, components) {
+( function ( blocks, element, editor, components ) {
 	const el = element.createElement;
 	const InspectorControls = editor.InspectorControls;
 	const PanelBody = components.PanelBody;
@@ -18,10 +22,10 @@
 	 * Add Inspector Controls for prefix settings.
 	 */
 	const withInspectorControls = wp.compose.createHigherOrderComponent(
-		function (BlockEdit) {
-			return function (props) {
-				if (props.name !== 'core/paragraph') {
-					return el(BlockEdit, props);
+		function ( BlockEdit ) {
+			return function ( props ) {
+				if ( props.name !== 'core/paragraph' ) {
+					return el( BlockEdit, props );
 				}
 
 				// Only show prefix controls for paragraphs with bindings.
@@ -30,43 +34,46 @@
 					props.attributes.metadata.bindings &&
 					props.attributes.metadata.bindings.content;
 
-				if (!hasMetadataBindings) {
-					return el(BlockEdit, props);
+				if ( ! hasMetadataBindings ) {
+					return el( BlockEdit, props );
 				}
 
-				let prefix = props.attributes.prefix || '';
-				let prefixBold = props.attributes.prefixBold || false;
+				const prefix = props.attributes.prefix || '';
+				const prefixBold = props.attributes.prefixBold || false;
 
 				return el(
 					element.Fragment,
 					{},
-					el(BlockEdit, props),
+					el( BlockEdit, props ),
 					el(
 						InspectorControls,
 						{},
 						el(
 							PanelBody,
-							{ title: 'Medical Academic Enhancements', initialOpen: true },
-							el(TextControl, {
+							{
+								title: 'Medical Academic Enhancements',
+								initialOpen: true,
+							},
+							el( TextControl, {
 								label: 'Prefix Text',
 								value: prefix,
-								onChange(value) {
-									props.setAttributes({
+								onChange( value ) {
+									props.setAttributes( {
 										prefix: value,
-									});
+									} );
 								},
 								help: 'Text to display before the field value (e.g., "Price:", "From:").',
-							}),
-							el(CheckboxControl, {
+							} ),
+							el( CheckboxControl, {
 								label: 'Bold Prefix',
 								checked: prefixBold,
-								onChange(value) {
-									props.setAttributes({
+								onChange( value ) {
+									props.setAttributes( {
 										prefixBold: value,
-									});
+									} );
 								},
 								help: 'Make the prefix text bold.',
-							})
+							} )
 						)
 					)
 				);
@@ -87,8 +94,8 @@
 	wp.hooks.addFilter(
 		'blocks.registerBlockType',
 		'ma-plugin/paragraph-prefix-attributes',
-		function (settings, name) {
-			if (name === 'core/paragraph') {
+		function ( settings, name ) {
+			if ( name === 'core/paragraph' ) {
 				settings.attributes = {
 					...settings.attributes,
 					prefix: {
@@ -108,78 +115,77 @@
 	/**
 	 * Add visual prefix display in the editor using CSS.
 	 */
-	const withPrefixDisplay = wp.compose.createHigherOrderComponent(
-		function (BlockListBlock) {
-			return function (props) {
-				if (props.name !== 'core/paragraph') {
-					return el(BlockListBlock, props);
-				}
+	const withPrefixDisplay = wp.compose.createHigherOrderComponent( function (
+		BlockListBlock
+	) {
+		return function ( props ) {
+			if ( props.name !== 'core/paragraph' ) {
+				return el( BlockListBlock, props );
+			}
 
-				const { attributes } = props;
-				const prefix = attributes.prefix || '';
-				const prefixBold = attributes.prefixBold || false;
+			const { attributes } = props;
+			const prefix = attributes.prefix || '';
+			const prefixBold = attributes.prefixBold || false;
 
-				if (!prefix) {
-					return el(BlockListBlock, props);
-				}
+			if ( ! prefix ) {
+				return el( BlockListBlock, props );
+			}
 
-				// Add a space after prefix if it doesn't end with punctuation or space.
-				const needsSpace = !/[\s\p{P}]$/u.test(prefix);
-				const displayPrefix = prefix + (needsSpace ? ' ' : '');
+			// Add a space after prefix if it doesn't end with punctuation or space.
+			const needsSpace = ! /[\s\p{P}]$/u.test( prefix );
+			const displayPrefix = prefix + ( needsSpace ? ' ' : '' );
 
-				// Create CSS for the pseudo-element.
-				const uniqueId = 'prefix-' + props.clientId;
-				const css = `
-					p.${uniqueId}::before {
-						content: "${displayPrefix
-							.replace(/\\/g, '\\\\')
-							.replace(/"/g, '\\"')
-							.replace(/\n/g, '\\A ')} ";
-						font-weight: ${prefixBold ? 'bold' : 'normal'};
+			// Create CSS for the pseudo-element.
+			const uniqueId = 'prefix-' + props.clientId;
+			const css = `
+					p.${ uniqueId }::before {
+						content: "${ displayPrefix
+							.replace( /\\/g, '\\\\' )
+							.replace( /"/g, '\\"' )
+							.replace( /\n/g, '\\A ' ) } ";
+						font-weight: ${ prefixBold ? 'bold' : 'normal' };
 					}
 				`;
 
-				// Inject the style into the editor iframe.
-				if (typeof document !== 'undefined') {
-					// Find the editor iframe (canvas).
-					const editorCanvas = document.querySelector(
-						'iframe[name="editor-canvas"]'
-					);
-					const targetDoc = editorCanvas
-						? editorCanvas.contentDocument
-						: document;
+			// Inject the style into the editor iframe.
+			if ( typeof document !== 'undefined' ) {
+				// Find the editor iframe (canvas).
+				const editorCanvas = document.querySelector(
+					'iframe[name="editor-canvas"]'
+				);
+				const targetDoc = editorCanvas
+					? editorCanvas.contentDocument
+					: document;
 
-					if (targetDoc) {
-						let styleEl = targetDoc.getElementById(uniqueId);
-						if (!styleEl) {
-							styleEl = targetDoc.createElement('style');
-							styleEl.id = uniqueId;
-							targetDoc.head.appendChild(styleEl);
-						}
-						styleEl.textContent = css;
+				if ( targetDoc ) {
+					let styleEl = targetDoc.getElementById( uniqueId );
+					if ( ! styleEl ) {
+						styleEl = targetDoc.createElement( 'style' );
+						styleEl.id = uniqueId;
+						targetDoc.head.appendChild( styleEl );
 					}
+					styleEl.textContent = css;
 				}
+			}
 
-				// Add custom wrapper props with the unique class.
-				const wrapperProps = {
-					...(props.wrapperProps || {}),
-					className: [props.wrapperProps?.className, uniqueId]
-						.filter(Boolean)
-						.join(' '),
-				};
-
-				return el(BlockListBlock, { ...props, wrapperProps });
+			// Add custom wrapper props with the unique class.
+			const wrapperProps = {
+				...( props.wrapperProps || {} ),
+				className: [ props.wrapperProps?.className, uniqueId ]
+					.filter( Boolean )
+					.join( ' ' ),
 			};
-		},
-		'withPrefixDisplay'
-	);
+
+			return el( BlockListBlock, { ...props, wrapperProps } );
+		};
+	}, 'withPrefixDisplay' );
 
 	wp.hooks.addFilter(
 		'editor.BlockListBlock',
 		'ma-plugin/paragraph-prefix-display',
 		withPrefixDisplay
 	);
-})(
+} )(
 	window.wp.blocks,
 	window.wp.element,
 	window.wp.blockEditor,

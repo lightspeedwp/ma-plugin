@@ -8,7 +8,7 @@
  *
  * Reusable query configuration controls for collection blocks.
  *
- * @package ma_plugin
+ * @package
  */
 
 import { __ } from '@wordpress/i18n';
@@ -30,7 +30,7 @@ import TaxonomyFilter from '../TaxonomyFilter';
  *
  * @return {Element} QueryControls component.
  */
-export default function QueryControls({ query, onChange }) {
+export default function QueryControls( { query, onChange } ) {
 	const {
 		perPage = 6,
 		order = 'desc',
@@ -39,81 +39,81 @@ export default function QueryControls({ query, onChange }) {
 		taxQuery = null,
 	} = query;
 
-	const updateQuery = (updates) => {
-		onChange({ ...query, ...updates });
+	const updateQuery = ( updates ) => {
+		onChange( { ...query, ...updates } );
 	};
 
 	return (
 		<InspectorControls>
-			<PanelBody title={__('Query Settings', 'ma-plugin')}>
+			<PanelBody title={ __( 'Query Settings', 'ma-plugin' ) }>
 				<RangeControl
-					   label={__('Number of Items', 'ma-plugin')}
-					value={perPage}
-					onChange={(value) => updateQuery({ perPage: value })}
-					min={1}
-					max={24}
+					label={ __( 'Number of Items', 'ma-plugin' ) }
+					value={ perPage }
+					onChange={ ( value ) => updateQuery( { perPage: value } ) }
+					min={ 1 }
+					max={ 24 }
 				/>
 				<SelectControl
-					   label={__('Order By', 'ma-plugin')}
-					value={orderBy}
-					options={[
-						   { label: __('Date', 'ma-plugin'), value: 'date' },
-						   {
-							   label: __('Title', 'ma-plugin'),
-							   value: 'title',
-						   },
-						   {
-							   label: __('Modified', 'ma-plugin'),
-							   value: 'modified',
-						   },
-						   {
-							   label: __('Random', 'ma-plugin'),
-							   value: 'rand',
-						   },
-						   {
-							   label: __('Menu Order', 'ma-plugin'),
-							   value: 'menu_order',
-						   },
-					]}
-					onChange={(value) => updateQuery({ orderBy: value })}
+					label={ __( 'Order By', 'ma-plugin' ) }
+					value={ orderBy }
+					options={ [
+						{ label: __( 'Date', 'ma-plugin' ), value: 'date' },
+						{
+							label: __( 'Title', 'ma-plugin' ),
+							value: 'title',
+						},
+						{
+							label: __( 'Modified', 'ma-plugin' ),
+							value: 'modified',
+						},
+						{
+							label: __( 'Random', 'ma-plugin' ),
+							value: 'rand',
+						},
+						{
+							label: __( 'Menu Order', 'ma-plugin' ),
+							value: 'menu_order',
+						},
+					] }
+					onChange={ ( value ) => updateQuery( { orderBy: value } ) }
 				/>
 				<SelectControl
-					   label={__('Order', 'ma-plugin')}
-					value={order}
-					options={[
-						   {
-							   label: __('Descending', 'ma-plugin'),
-							   value: 'desc',
-						   },
-						   {
-							   label: __('Ascending', 'ma-plugin'),
-							   value: 'asc',
-						   },
-					]}
-					onChange={(value) => updateQuery({ order: value })}
+					label={ __( 'Order', 'ma-plugin' ) }
+					value={ order }
+					options={ [
+						{
+							label: __( 'Descending', 'ma-plugin' ),
+							value: 'desc',
+						},
+						{
+							label: __( 'Ascending', 'ma-plugin' ),
+							value: 'asc',
+						},
+					] }
+					onChange={ ( value ) => updateQuery( { order: value } ) }
 				/>
 				<ToggleControl
-					   label={__('Featured Only', 'ma-plugin')}
-					checked={featured}
-					onChange={(value) => updateQuery({ featured: value })}
+					label={ __( 'Featured Only', 'ma-plugin' ) }
+					checked={ featured }
+					onChange={ ( value ) => updateQuery( { featured: value } ) }
 				/>
 			</PanelBody>
 
-			   <PanelBody
-				   title={__('Filter by Taxonomy', 'ma-plugin')}
-				   initialOpen={false}
-			   >
+			<PanelBody
+				title={ __( 'Filter by Taxonomy', 'ma-plugin' ) }
+				initialOpen={ false }
+			>
 				<TaxonomyFilter
-					   taxonomy="_category"
-					   value={taxQuery?.['_category'] || []}
-					onChange={(termIds) =>
-						updateQuery({
+					taxonomy="_category"
+					value={ taxQuery?._category || [] }
+					onChange={ ( termIds ) =>
+						updateQuery( {
 							taxQuery: termIds.length
 								? { 'example-plugin_category': termIds }
 								: null,
-						})
+						} )
 					}
-					   label={__('Categories', 'ma-plugin')}
+					label={ __( 'Categories', 'ma-plugin' ) }
 				/>
 			</PanelBody>
 		</InspectorControls>

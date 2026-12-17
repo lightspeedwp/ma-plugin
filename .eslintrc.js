@@ -1,5 +1,5 @@
 module.exports = {
-	extends: ['plugin:@wordpress/eslint-plugin/recommended'],
+	extends: [ 'plugin:@wordpress/eslint-plugin/recommended' ],
 	env: {
 		browser: true,
 		es6: true,
@@ -15,6 +15,11 @@ module.exports = {
 		wp: 'readonly',
 		wpApiSettings: 'readonly',
 		ajaxurl: 'readonly',
+		maWebinarJam: 'readonly',
+		__: 'readonly',
+		_n: 'readonly',
+		_x: 'readonly',
+		_nx: 'readonly',
 	},
 	rules: {
 		'no-console': 'warn',
@@ -22,7 +27,7 @@ module.exports = {
 	},
 	overrides: [
 		{
-			files: ['scripts/**/*.js'],
+			files: [ 'scripts/**/*.js' ],
 			env: {
 				node: true,
 			},

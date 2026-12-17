@@ -5,8 +5,8 @@ import { Component } from 'react';
  * Accessible error boundary for WordPress blocks and frontend.
  */
 export class ErrorBoundary extends Component {
-	constructor(props) {
-		super(props);
+	constructor( props ) {
+		super( props );
 		this.state = { hasError: false };
 	}
 
@@ -14,17 +14,17 @@ export class ErrorBoundary extends Component {
 		return { hasError: true };
 	}
 
-	componentDidCatch(error, info) {
-		if (this.props.onError) {
-			this.props.onError(error, info);
+	componentDidCatch( error, info ) {
+		if ( this.props.onError ) {
+			this.props.onError( error, info );
 		}
 	}
 
 	render() {
-		if (this.state.hasError) {
+		if ( this.state.hasError ) {
 			return (
 				<div className="ma_plugin-error-boundary" role="alert">
-					{__('Something went wrong.', 'ma-plugin')}
+					{ __( 'Something went wrong.', 'ma-plugin' ) }
 				</div>
 			);
 		}

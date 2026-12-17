@@ -51,7 +51,7 @@ import { useSelect } from '@wordpress/data';
  * if (hasNoPosts) return <p>No posts found</p>;
  * return posts.map(post => <Post key={post.id} post={post} />);
  */
-export default function useCollection(query = {}) {
+export default function useCollection( query = {} ) {
 	const {
 		postType = 'item',
 		perPage = 6,
@@ -64,7 +64,7 @@ export default function useCollection(query = {}) {
 	} = query;
 
 	return useSelect(
-		(select) => {
+		( select ) => {
 			const queryArgs = {
 				per_page: perPage,
 				page,
@@ -75,29 +75,31 @@ export default function useCollection(query = {}) {
 			};
 
 			// Add taxonomy query.
-			if (taxQuery) {
-				Object.entries(taxQuery).forEach(([taxonomy, termIds]) => {
-					if (termIds.length > 0) {
-						queryArgs[taxonomy] = termIds;
+			if ( taxQuery ) {
+				Object.entries( taxQuery ).forEach(
+					( [ taxonomy, termIds ] ) => {
+						if ( termIds.length > 0 ) {
+							queryArgs[ taxonomy ] = termIds;
+						}
 					}
-				});
+				);
 			}
 
 			// Add featured meta query (if using REST API with meta query support).
-			if (featured) {
+			if ( featured ) {
 				queryArgs.meta_key = 'example-plugin_featured';
 				queryArgs.meta_value = '1';
 			}
 
-			const posts = select('core').getEntityRecords(
+			const posts = select( 'core' ).getEntityRecords(
 				'postType',
 				postType,
 				queryArgs
 			);
-			const isLoading = select('core/data').isResolving(
+			const isLoading = select( 'core/data' ).isResolving(
 				'core',
 				'getEntityRecords',
-				['postType', postType, queryArgs]
+				[ 'postType', postType, queryArgs ]
 			);
 
 			return {
@@ -106,6 +108,6 @@ export default function useCollection(query = {}) {
 				hasNoPosts: posts && posts.length === 0,
 			};
 		},
-		[postType, perPage, page, order, orderBy, search, taxQuery, featured]
+		[ postType, perPage, page, order, orderBy, search, taxQuery, featured ]
 	);
 }
