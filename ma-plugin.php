@@ -3,7 +3,7 @@
  * Plugin Name:       Medical Academic Enhancements
  * Plugin URI:        
  * Description:       WordPress content model for Medical Academic CPD platform with custom post types for articles, webinars, magazines, research papers, and learning journeys with comprehensive taxonomy and field support.
- * Version:           1.0.0
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  secure-custom-fields
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'MA_PLUGIN_VERSION', '1.0.0' );
+define( 'MA_PLUGIN_VERSION', '1.1.1' );
 define( 'MA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'MA_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

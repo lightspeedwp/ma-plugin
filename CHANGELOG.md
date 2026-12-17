@@ -136,6 +136,12 @@ All components use mustache placeholders and follow WordPress accessibility and 
 - `package.json` validation scripts and `docs/GENERATE_PLUGIN.md` now call `scripts/validation/validate-plugin-config.js`, keeping CLI validation aligned with the action-first naming scheme.
 - Instructions and prompts reference `.github/reports/`, `.github/projects/plans/`, and `tmp/` for reporting, planning, and temporary data, and the new frontmatter doc is linked from the docs index.
 
+## [1.1.1] - 2026-12-17
+
+### Security
+
+- Updated Composer dev dependencies to resolve three high-severity advisories: CVE-2026-65954 (`phpcsstandards/phpcsutils`), CVE-2026-67434 (`squizlabs/php_codesniffer`) and CVE-2026-45293 (`wp-coding-standards/wpcs`).
+
 ## [1.0.1] - 2025-12-15
 
 ### Fixed
